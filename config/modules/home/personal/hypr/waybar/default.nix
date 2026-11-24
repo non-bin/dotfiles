@@ -22,7 +22,6 @@
       modules-center = [ "hyprland/workspaces" ];
       modules-right = [
         "tray"
-        "mpd"
         "pulseaudio"
         "network"
         "bluetooth"
