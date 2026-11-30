@@ -33,6 +33,7 @@
         server = {
           port = 9696;
           bindAddress = "*";
+          allowedHosts = "*.jacka.net.au";
           urlBase = "/prowlarr/";
           enableSSL = false;
         };
