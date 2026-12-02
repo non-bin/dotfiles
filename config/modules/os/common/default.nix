@@ -91,6 +91,7 @@ in
   environment.pathsToLink = [ "/share/zsh" ]; # System package zsh completions
 
   programs = {
+    gamemode.enable = true;
     bash.enable = true;
     zsh.enable = true;
     appimage = {
