@@ -25,8 +25,6 @@
         inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     };
 
-    gamemode.enable = true;
-
     virt-manager.enable = true;
 
     steam = {

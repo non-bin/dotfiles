@@ -22,6 +22,8 @@
   ];
 
   programs = {
+    gamemode.enable = true;
+
     ssh = {
       enable = true;
       enableDefaultConfig = false;
