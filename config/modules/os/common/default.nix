@@ -82,9 +82,16 @@ in
   users = {
     mutableUsers = false;
 
-    users.${user.name} = {
-      shell = pkgs.zsh;
-      hashedPasswordFile = config.age.secrets.userPass.path;
+    users = {
+      ${user.name} = {
+        shell = pkgs.zsh;
+        hashedPasswordFile = config.age.secrets.userPass.path;
+      };
+
+      root = {
+        hashedPasswordFile = config.age.secrets.userPass.path;
+        isSystemUser = true;
+      };
     };
   };
 
