@@ -208,7 +208,7 @@ if [ "$CHECK" == "YES" ]; then
 
   for host in $(nix eval --no-warn-dirty ".#nixosConfigurations" --raw --apply 'hosts: builtins.concatStringsSep " " (builtins.attrNames hosts)'); do
     echo -e "${GREEN}[r] Checking $host...${NC}"
-    nix eval --no-warn-dirty ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath" >/dev/null || echo -e "${RED}[r] Checks failed${NC}" && exit 1
+    nix eval --no-warn-dirty ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath" >/dev/null
   done
 
   echo -e "${GREEN}[r] Done${NC}"
