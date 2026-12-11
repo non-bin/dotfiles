@@ -24,6 +24,7 @@
     ../../modules/os/server/servarr/lidarr.nix
     ../../modules/os/server/obsidianLiveSync.nix
     ../../modules/os/server/buildCache.nix
+    ../../modules/os/server/promethius.nix
 
     # ../../modules/os/server/minecraft.nix
   ];
@@ -41,6 +42,8 @@
       prefixLength = 24;
     }
   ];
+
+  services.prometheus.exporters.node.enable = true;
 
   # cloudflared tunnel create <tunnel-name>
   age.secrets.cloudflared.rekeyFile = ./cloudflared.age;
