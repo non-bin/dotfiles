@@ -11,6 +11,8 @@
     ../../modules/os/personal
   ];
 
+  hardware.amdgpu.enable = true;
+
   # Obtain this using `ssh-keyscan` or by looking it up in your ~/.ssh/known_hosts
   age.rekey.hostPubkey = user.sshKeys.skellybones;
 
