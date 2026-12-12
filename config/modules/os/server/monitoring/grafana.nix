@@ -84,16 +84,6 @@
 
         policies.settings.policies = [
           {
-            receiver = "High Priority";
-            group_by = [
-              "grafana_folder"
-              "alertname"
-            ];
-            group_wait = "10s";
-            group_interval = "1m";
-            repeat_interval = "10m";
-          }
-          {
             receiver = "Normal Priority";
             group_by = [
               "grafana_folder"
@@ -102,16 +92,19 @@
             group_wait = "30s";
             group_interval = "5m";
             repeat_interval = "4h";
-          }
-          {
-            receiver = "Low Priority";
-            group_by = [
-              "grafana_folder"
-              "alertname"
+            routes = [
+              {
+                receiver = "Low Priority";
+                matchers = [ "priority = low" ];
+              }
+              {
+                receiver = "High Priority";
+                matchers = [ "priority = high" ];
+                group_wait = "10s";
+                group_interval = "1m";
+                repeat_interval = "10m";
+              }
             ];
-            group_wait = "30s";
-            group_interval = "5m";
-            repeat_interval = "4h";
           }
         ];
       };
