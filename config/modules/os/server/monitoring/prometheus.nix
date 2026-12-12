@@ -9,15 +9,15 @@
       enable = true;
 
       scrapeConfigs = [
-        # {
-        #   job_name = "node";
-        #   scrape_interval = "1s";
-        #   static_configs = [
-        #     {
-        #       targets = [ "localhost:${toString config.services.prometheus.exporters.node.port}" ];
-        #     }
-        #   ];
-        # }
+        {
+          job_name = "node";
+          scrape_interval = "1s";
+          static_configs = [
+            {
+              targets = [ "localhost:${toString config.services.prometheus.exporters.node.port}" ];
+            }
+          ];
+        }
 
         {
           job_name = "prometheus";
