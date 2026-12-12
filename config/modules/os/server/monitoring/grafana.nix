@@ -8,7 +8,7 @@
   imports = [ ./ntfy.nix ];
 
   age.secrets.grafana.rekeyFile = ./grafana.age;
-  systemd.services.grafana.EnvironmentFile = config.age.secrets.grafana.path;
+  systemd.services.grafana.serviceConfig.EnvironmentFile = config.age.secrets.grafana.path;
 
   services.grafana = {
     # https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana
