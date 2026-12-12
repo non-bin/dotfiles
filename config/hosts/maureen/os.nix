@@ -24,7 +24,7 @@
     ../../modules/os/server/servarr/lidarr.nix
     ../../modules/os/server/obsidianLiveSync.nix
     ../../modules/os/server/buildCache.nix
-    ../../modules/os/server/promethius.nix
+    ../../modules/os/server/monitoring
 
     # ../../modules/os/server/minecraft.nix
   ];
