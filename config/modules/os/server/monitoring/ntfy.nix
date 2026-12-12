@@ -15,8 +15,8 @@
       auth-default-access = "deny-all";
       enable-signup = false;
       auth-access = [
-        "*:up*:write-only"
-        "user:*:read-only"
+        "*:up*:write-only" # For UnifiedPush
+        "user:*:read-write"
       ];
       enable-login = true;
       require-login = true;
