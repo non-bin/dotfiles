@@ -25,11 +25,7 @@
       environmentFiles = [ config.age.secrets.sonarr.path ];
       dataDir = "/mnt/appdata/sonarr";
       settings = {
-        auth = {
-          enable = true;
-          method = "Forms";
-          required = "DisabledForLocalAddresses";
-        };
+        auth.enable = false;
         server = {
           port = 8989;
           bindAddress = "*";

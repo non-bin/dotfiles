@@ -25,11 +25,7 @@
       environmentFiles = [ config.age.secrets.lidarr.path ];
       dataDir = "/mnt/appdata/lidarr";
       settings = {
-        auth = {
-          enable = true;
-          method = "Forms";
-          required = "DisabledForLocalAddresses";
-        };
+        auth.enable = false;
         server = {
           port = 8686;
           bindAddress = "*";

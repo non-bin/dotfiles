@@ -25,11 +25,7 @@
       environmentFiles = [ config.age.secrets.radarr.path ];
       dataDir = "/mnt/appdata/radarr";
       settings = {
-        auth = {
-          enable = true;
-          method = "Forms";
-          required = "DisabledForLocalAddresses";
-        };
+        auth.enable = false;
         server = {
           port = 7878;
           bindAddress = "*";

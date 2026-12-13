@@ -25,11 +25,7 @@
       environmentFiles = [ config.age.secrets.prowlarr.path ];
       dataDir = "/mnt/appdata/prowlarr";
       settings = {
-        auth = {
-          enable = true;
-          method = "Forms";
-          required = "DisabledForLocalAddresses";
-        };
+        auth.enable = false;
         server = {
           port = 9696;
           bindAddress = "*";
