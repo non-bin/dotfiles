@@ -43,18 +43,21 @@
     }
   ];
 
-  services.prometheus.exporters.node = {
-    enable = true;
-    enabledCollectors = [
-      "disable-defaults"
+  services.prometheus.exporters = {
+    node = {
+      enable = true;
+      enabledCollectors = [
+        "disable-defaults"
 
-      "cpu"
-      "meminfo"
-      "mdadm"
-      "netdev"
-      "hwmon"
-      "systemd"
-    ];
+        "cpu"
+        "meminfo"
+        "mdadm"
+        "netdev"
+        "hwmon"
+        "systemd"
+      ];
+    };
+    nvidia-gpu.enable = true;
   };
 
   # cloudflared tunnel create <tunnel-name>
