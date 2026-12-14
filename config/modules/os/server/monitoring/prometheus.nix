@@ -21,7 +21,7 @@
 
         {
           job_name = "nvidia";
-          scrape_interval = "1s";
+          scrape_interval = "10s";
           static_configs = [
             {
               targets = [ "localhost:${toString config.services.prometheus.exporters.nvidia-gpu.port}" ];
