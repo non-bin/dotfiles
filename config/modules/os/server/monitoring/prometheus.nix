@@ -20,6 +20,16 @@
         }
 
         {
+          job_name = "nvidia";
+          scrape_interval = "1s";
+          static_configs = [
+            {
+              targets = [ "localhost:${toString config.services.prometheus.exporters.nvidia-gpu.port}" ];
+            }
+          ];
+        }
+
+        {
           job_name = "prometheus";
           static_configs = [
             {
