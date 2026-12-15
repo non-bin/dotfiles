@@ -46,16 +46,7 @@
   services.prometheus.exporters = {
     node = {
       enable = true;
-      enabledCollectors = [
-        "disable-defaults"
-
-        "cpu"
-        "meminfo"
-        "mdadm"
-        "netdev"
-        "hwmon"
-        "systemd"
-      ];
+      enabledCollectors = [ "systemd" ];
     };
     nvidia-gpu.enable = true;
   };
