@@ -13,20 +13,20 @@
     "${inputs.nixos-hardware}/common/gpu/nvidia/turing"
 
     ./hardware-configuration.nix
-    ../../modules/os/server
+    ../../imports/os/server
 
-    ../../modules/os/server/samba.nix
-    ../../modules/os/server/homepage.nix
-    ../../modules/os/server/immich.nix
-    ../../modules/os/server/jellyfin.nix
-    ../../modules/os/server/servarr/sonarr.nix
-    ../../modules/os/server/servarr/radarr.nix
-    ../../modules/os/server/servarr/lidarr.nix
-    ../../modules/os/server/obsidianLiveSync.nix
-    ../../modules/os/server/buildCache.nix
-    ../../modules/os/server/monitoring
+    ../../imports/os/server/samba.nix
+    ../../imports/os/server/homepage.nix
+    ../../imports/os/server/immich.nix
+    ../../imports/os/server/jellyfin.nix
+    ../../imports/os/server/servarr/sonarr.nix
+    ../../imports/os/server/servarr/radarr.nix
+    ../../imports/os/server/servarr/lidarr.nix
+    ../../imports/os/server/obsidianLiveSync.nix
+    ../../imports/os/server/buildCache.nix
+    ../../imports/os/server/monitoring
 
-    # ../../modules/os/server/minecraft.nix
+    # ../../imports/os/server/minecraft.nix
   ];
 
   hardware.nvidia.enable = true;

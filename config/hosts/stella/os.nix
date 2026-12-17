@@ -10,9 +10,9 @@
   imports = [
     "${inputs.nixos-hardware}/common/cpu/intel/haswell"
     ./hardware-configuration.nix
-    ../../modules/os/server
+    ../../imports/os/server
 
-    ../../modules/os/server/samba.nix
+    ../../imports/os/server/samba.nix
   ];
 
   hardware.intelgpu.enable = true;

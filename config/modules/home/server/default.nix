@@ -1,7 +1,5 @@
 { ... }:
 
 {
-  imports = [
-    ../common
-  ];
+  imports = [];
 }

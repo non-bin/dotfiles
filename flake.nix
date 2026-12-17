@@ -108,6 +108,7 @@
               inherit specialArgs;
               modules = [
                 ./config/hosts/${hostname}/os.nix
+                ./config/modules/os
                 agenix.nixosModules.default
                 agenix-rekey.nixosModules.default
                 home-manager.nixosModules.home-manager
@@ -116,6 +117,7 @@
                     extraSpecialArgs = specialArgs;
                     useGlobalPkgs = true;
                     useUserPackages = true;
+                    sharedModules = [ ./config/modules/home ];
                     users.${hostConfig.user.name} = import ./config/hosts/${hostname}/home.nix;
                   };
                 }

@@ -6,7 +6,7 @@
 }:
 
 {
-  imports = [ ./customOptions.nix ];
+  imports = [ ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest; # Sets the kernel version https://nixos.wiki/wiki/Linux_kernel

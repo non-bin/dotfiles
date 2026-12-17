@@ -2,8 +2,8 @@
 
 {
   imports = [
-    # ../../modules/home/common/base.nix
-    # ../../modules/home/common
-    ../../modules/home/server
+    # ../../imports/home/common/base.nix
+    # ../../imports/home/common
+    ../../imports/home/server
   ];
 }

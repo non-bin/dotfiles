@@ -2,5 +2,5 @@
   ...
 }:
 {
-  imports = [ ../../modules/home/server ];
+  imports = [ ../../imports/home/server ];
 }

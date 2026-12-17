@@ -10,7 +10,7 @@
   # home.file.".treefmt.toml".source =
   #   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/treefmt.toml";
   # home.file.".prettierrc.json".source =
-  #   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/modules/home/personal/formatters/.prettierrc.json";
+  #   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/imports/home/personal/formatters/.prettierrc.json";
 
   home.packages = with pkgs; [
     treefmt # multiplexer

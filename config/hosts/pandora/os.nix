@@ -10,9 +10,9 @@
     "${inputs.nixos-hardware}/common/cpu/intel/kaby-lake"
 
     ./hardware-configuration.nix
-    ../../modules/os/personal/base.nix
-    ../../modules/os/common
-    ../../modules/os/personal/gnome.nix
+    ../../imports/os/personal/base.nix
+    ../../imports/os/common
+    ../../imports/os/personal/gnome.nix
   ];
 
   hardware.intelgpu.enable = true;

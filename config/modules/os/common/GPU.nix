@@ -7,9 +7,9 @@
 
 {
   options.hardware = {
-    amdgpu.enable = lib.mkEnableOption "Enable AMD GPU features";
-    intelgpu.enable = lib.mkEnableOption "Enable Intel GPU features";
-    nvidia.enable = lib.mkEnableOption "Enable nvidia GPU features";
+    amdgpu.enable = lib.mkEnableOption "AMD GPU features";
+    intelgpu.enable = lib.mkEnableOption "Intel GPU features";
+    nvidia.enable = lib.mkEnableOption "nvidia GPU features";
   };
 
   config =

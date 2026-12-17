@@ -8,16 +8,16 @@
     ./hardware-configuration.nix
 
     # Pick one
-    # ../../modules/os/common/base.nix
-    # ../../modules/os/common
-    ../../modules/os/server
+    # ../../imports/os/common/base.nix
+    # ../../imports/os/common
+    ../../imports/os/server
 
-    # ../../modules/os/server/samba.nix
-    # ../../modules/os/server/homepage.nix
-    # ../../modules/os/server/immich.nix
-    # ../../modules/os/server/servarr/sonarr.nix
-    # ../../modules/os/server/servarr/radarr.nix
-    # ../../modules/os/server/jellyfin.nix
+    # ../../imports/os/server/samba.nix
+    # ../../imports/os/server/homepage.nix
+    # ../../imports/os/server/immich.nix
+    # ../../imports/os/server/servarr/sonarr.nix
+    # ../../imports/os/server/servarr/radarr.nix
+    # ../../imports/os/server/jellyfin.nix
   ];
 
   # Obtain this using `ssh-keyscan` or by looking it up in your ~/.ssh/known_hosts

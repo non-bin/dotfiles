@@ -7,11 +7,11 @@
   home.packages = [ pkgs.nixd ];
 
   home.file.".config/Code/User/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/modules/home/personal/code/settings.jsonc";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/imports/home/personal/code/settings.jsonc";
   home.file.".config/Code/User/keybindings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/modules/home/personal/code/keybindings.jsonc";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/imports/home/personal/code/keybindings.jsonc";
   home.file.".config/Code/User/snippets".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/modules/home/personal/code/snippets";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/imports/home/personal/code/snippets";
 
   programs = {
     vscode = {

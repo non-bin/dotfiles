@@ -2,9 +2,9 @@
 
 {
   imports = [
-    ../../modules/home/personal
+    ../../imports/home/personal
 
-    ../../modules/home/personal/minecraft.nix
-    ../../modules/home/personal/ksp.nix
+    ../../imports/home/personal/minecraft.nix
+    ../../imports/home/personal/ksp.nix
   ];
 }
