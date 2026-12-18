@@ -7,12 +7,14 @@
 
 {
   imports = [
+    ./monitoring.nix
+
+    ./hardware-configuration.nix
     inputs.nixos-hardware.nixosModules.common-cpu-amd
     inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
     inputs.nixos-hardware.nixosModules.common-cpu-amd-zenpower
     "${inputs.nixos-hardware}/common/gpu/nvidia/turing"
 
-    ./hardware-configuration.nix
     ../../imports/os/server
 
     ../../imports/os/server/samba.nix
@@ -24,7 +26,6 @@
     ../../imports/os/server/servarr/lidarr.nix
     ../../imports/os/server/obsidianLiveSync.nix
     ../../imports/os/server/buildCache.nix
-    ../../imports/os/server/monitoring
 
     # ../../imports/os/server/minecraft.nix
   ];
@@ -42,14 +43,6 @@
       prefixLength = 24;
     }
   ];
-
-  services.prometheus.exporters = {
-    node = {
-      enable = true;
-      enabledCollectors = [ "systemd" ];
-    };
-    nvidia-gpu.enable = true;
-  };
 
   # cloudflared tunnel create <tunnel-name>
   age.secrets.cloudflared.rekeyFile = ./cloudflared.age;

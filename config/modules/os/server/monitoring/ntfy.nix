@@ -1,17 +1,21 @@
 {
   config,
+  lib,
   ...
 }:
 
-{
+let
+  cfg = config.custom.monitoring;
+in
+lib.mkIf cfg.enable {
   age.secrets.ntfy.rekeyFile = ./ntfy.age;
 
   services.ntfy-sh = {
     enable = true;
     environmentFile = config.age.secrets.ntfy.path;
     settings = {
-      base-url = "https://ntfy.jacka.net.au";
-      auth-file = "/var/lib/ntfy-sh/user.db";
+      base-url = cfg.ntfy.baseUrl;
+      listen-http = "[::1]:${toString cfg.ntfy.port}";
       auth-default-access = "deny-all";
       enable-signup = false;
       auth-access = [
@@ -21,5 +25,6 @@
       enable-login = true;
       require-login = true;
     };
+    nginx.port = cfg.ntfy.port;
   };
 }

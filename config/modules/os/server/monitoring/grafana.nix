@@ -1,12 +1,14 @@
 {
   config,
   user,
+  lib,
   ...
 }:
 
-{
-  imports = [ ./ntfy.nix ];
-
+let
+  cfg = config.custom.monitoring;
+in
+lib.mkIf cfg.enable {
   age.secrets.grafana.rekeyFile = ./grafana.age;
   systemd.services.grafana.serviceConfig.EnvironmentFile = config.age.secrets.grafana.path;
 
@@ -21,8 +23,7 @@
         http_port = 3001;
         enforce_domain = true;
         enable_gzip = true;
-        domain = "grafana.jacka.net.au";
-        root_url = "https://grafana.jacka.net.au/";
+        root_url = cfg.grafana.baseUrl;
       };
 
       security = {
@@ -35,7 +36,7 @@
       analytics.reporting_enabled = false;
     };
 
-    provision = {
+    provision = lib.mkIf cfg.ntfy.addToGrafana {
       enable = true;
       alerting = {
         contactPoints.settings.contactPoints = [
@@ -48,7 +49,7 @@
                 settings = {
                   authorization_credentials = "$__env{GRAFANA_NTFY_AUTH_TOKEN}";
                   headers.Priority = "high";
-                  url = "http://ntfy.jacka.net.au/grafana?template=grafana";
+                  url = "localhost:${toString cfg.ntfy.port}/${toString cfg.grafana.ntfyTopic}?template=grafana";
                 };
               }
             ];
@@ -61,7 +62,7 @@
                 type = "webhook";
                 settings = {
                   authorization_credentials = "$__env{GRAFANA_NTFY_AUTH_TOKEN}";
-                  url = "http://ntfy.jacka.net.au/grafana?template=grafana";
+                  url = "localhost:${toString cfg.ntfy.port}/${toString cfg.grafana.ntfyTopic}?template=grafana";
                 };
               }
             ];
@@ -75,7 +76,7 @@
                 settings = {
                   authorization_credentials = "$__env{GRAFANA_NTFY_AUTH_TOKEN}";
                   headers.Priority = "low";
-                  url = "http://ntfy.jacka.net.au/grafana?template=grafana";
+                  url = "localhost:${toString cfg.ntfy.port}/${toString cfg.grafana.ntfyTopic}?template=grafana";
                 };
               }
             ];

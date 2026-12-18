@@ -3,5 +3,6 @@
 {
   imports = [
     ./homepage.nix
+    ./monitoring
   ];
 }
