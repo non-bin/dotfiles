@@ -30,6 +30,8 @@
     # ../../imports/os/server/minecraft.nix
   ];
 
+  custom.AI.enable = true;
+
   hardware.nvidia.enable = true;
 
   # Obtain this using `ssh-keyscan` or by looking it up in your ~/.ssh/known_hosts
