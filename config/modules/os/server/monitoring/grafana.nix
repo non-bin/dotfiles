@@ -19,7 +19,7 @@ lib.mkIf cfg.enable {
 
     settings = {
       server = {
-        http_addr = "127.0.0.1";
+        http_addr = "0.0.0.0";
         http_port = 3001;
         enforce_domain = true;
         enable_gzip = true;
