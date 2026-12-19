@@ -13,14 +13,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    age.secrets.open-webui.rekeyFile = ./open-webui.age;
+    age.secrets.AI.rekeyFile = ./AI.age;
     services = {
       open-webui = {
         enable = true;
         port = 8083;
         host = "0.0.0.0";
         openFirewall = true;
-        environmentFile = config.age.secrets.open-webui.path;
+        environmentFile = config.age.secrets.AI.path;
 
         environment = {
           # https://docs.openwebui.com/reference/env-configuration/
@@ -38,7 +38,7 @@ in
         host = "0.0.0.0";
         port = 11434;
         modelsDir = "/mnt/appdata/AIModels";
-        # loadModels = [ "qwen3.5:4b"];
+        # loadModels = [ "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M"];
         # syncModels = true;
       };
     };
