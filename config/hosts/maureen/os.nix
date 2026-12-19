@@ -2,6 +2,7 @@
   config,
   inputs,
   user,
+  pkgs,
   ...
 }:
 
@@ -30,7 +31,10 @@
     # ../../imports/os/server/minecraft.nix
   ];
 
-  custom.AI.enable = true;
+  custom.AI = {
+    enable = true;
+    package = pkgs.ollama-cuda;
+  };
 
   hardware.nvidia.enable = true;
 

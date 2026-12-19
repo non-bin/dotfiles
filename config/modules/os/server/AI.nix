@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 
@@ -10,6 +11,10 @@ in
 {
   options.custom.AI = {
     enable = lib.mkEnableOption "Model hosting and chat interface";
+    package = lib.mkPackageOption pkgs "ollama" {
+      default = null;
+      example = pkgs.ollama-cuda;
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -35,6 +40,7 @@ in
       };
       ollama = {
         enable = true;
+        package = cfg.package;
         host = "0.0.0.0";
         port = 11434;
         modelsDir = "/mnt/appdata/AIModels";
@@ -55,3 +61,4 @@ in
 
 # Qwen 3.5
 # https://huggingface.co/collections/Qwen/qwen35
+# hf.co/unsloth/Qwen3.5-4B-GGUF :Q4_K_M
