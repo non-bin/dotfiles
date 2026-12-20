@@ -32,10 +32,10 @@
   ];
 
   custom = {
-    steam = {
-      enable = true;
-      gamescope = true;
-    };
+    # steam = {
+    #   enable = true;
+    #   gamescope = true;
+    # };
     AI = {
       enable = true;
       package = pkgs.ollama-cuda;
