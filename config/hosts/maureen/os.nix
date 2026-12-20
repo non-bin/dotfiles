@@ -31,9 +31,15 @@
     # ../../imports/os/server/minecraft.nix
   ];
 
-  custom.AI = {
-    enable = true;
-    package = pkgs.ollama-cuda;
+  custom = {
+    steam = {
+      enable = true;
+      gamescope = true;
+    };
+    AI = {
+      enable = true;
+      package = pkgs.ollama-cuda;
+    };
   };
 
   hardware.nvidia.enable = true;
